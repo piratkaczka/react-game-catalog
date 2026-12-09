@@ -1,10 +1,10 @@
 function SearchBar({ searchText, onSearchChange }) {
   return (
-    <div className="search-bar mb-4">
+    <div className="search-bar" style={{ maxWidth: "420px" }}>
       <input
-        type="text"
+        type="search"
         className="form-control search-input"
-        placeholder="Szukaj gry po tytule"
+        placeholder="Szukaj gry po tytule..."
         value={searchText}
         onChange={onSearchChange}
       />
