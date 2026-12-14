@@ -3,4 +3,11 @@
   text-align: center;
 }
 
+.gameDescription {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 /* TODO: dodać style pozostałych klas (lista w README.md) */
