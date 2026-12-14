@@ -1,45 +1,46 @@
-import { useRef } from "react";
 function GameCard({ game }) {
-  // TODO: wyświetlić obraz, gatunek, rok, cenę i opis gry
   return (
-    <div className="card h-100 shadow-sm border-0 game-card">
-      {/* zdjęcie i rok */}
-      <div className="position-relative">
+    <article className="game-card">
+      <div className="game-card__image-wrapper">
         <img
           src={game.image}
-          alt="Game Title Cover"
-          className="card-img-top object-fit-cover"
-          style={{ height: "200px" }}
+          alt={`Okładka gry ${game.title}`}
+          className="game-card__image"
+          loading="lazy"
         />
+        <span className="game-card__year">{game.year}</span>
+      </div>
 
-        <span className="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-2">
-          {game.year}
+      <div className="game-card__body">
+        <span className="game-card__genre">{game.genre}</span>
+        <h3 className="game-card__title">{game.title}</h3>
+        <p className="game-card__description">{game.description}</p>
+      </div>
+
+      <div className="game-card__footer">
+        <span className="game-card__price">
+          {game.price === 0 ? "Bezpłatna" : `${game.price} zł`}
         </span>
-      </div>
-
-      {/* body */}
-      <div className="card-body d-flex flex-column">
-        <div className="mb-2">
-          <span className="badge rounded-pill text-bg-secondary">
-            {game.genre}
-          </span>
-        </div>
-
-        <h5 className="card-title fw-bold mb-2">{game.title}</h5>
-
-        <p className="card-text text-muted small flex-grow-1 gameDescription">
-          {game.description}
-        </p>
-      </div>
-
-      {/* cena */}
-      <div className="card-footer bg-transparent border-top-0 d-flex justify-content-between align-items-center pb-3">
-        <span className="fs-5 fw-bold text-primary">{game.price} zł</span>
-        <a href="#" className="btn btn-sm btn-outline-primary">
-          Zobacz szczegóły
+        <a href={`#/game/${game.id}`} className="game-card__button">
+          Szczegóły
+          <svg
+            className="button-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
         </a>
       </div>
-    </div>
+    </article>
   );
 }
 
