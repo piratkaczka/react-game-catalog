@@ -1,6 +1,6 @@
+import { useRef } from "react";
 function GameCard({ game }) {
   // TODO: wyświetlić obraz, gatunek, rok, cenę i opis gry
-
   return (
     <div className="card h-100 shadow-sm border-0 game-card">
       {/* zdjęcie i rok */}
