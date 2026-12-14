@@ -24,6 +24,16 @@ const filteredGames = games.filter(game =>
           ))}
         
       </div>
+
+      {games.length > 0 && (
+        <div className="row g-4 game-list">
+          {games.map((game) => (
+            <div key={game.id} className="col-12 col-sn-6 col-md-4 cold-lg-3">
+              <GameCard game={game} />
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
