@@ -97,6 +97,6 @@ export const games = [
     year: 2007,
     description:
       "Darmowa drużynowa strzelanka multiplayer, w której wybierasz jedną z dziewięciu klas postaci i walczysz z przeciwną drużyną.",
-    image: "/images/tf2",
+    image: "/images/tf2.jpg",
   },
 ];
