@@ -1,4 +1,4 @@
-function GameCard({ game }) {
+function GameCard({ game, onOpenDetails }) {
   return (
     <article className="game-card">
       <div className="game-card__image-wrapper">
@@ -19,9 +19,12 @@ function GameCard({ game }) {
 
       <div className="game-card__footer">
         <span className="game-card__price">
-          {game.price === 0 ? "Bezpłatna" : `${game.price} zł`}
+          {game.price === 0 ? "Free" : `${game.price} zł`}
         </span>
-        <a href={`#/game/${game.id}`} className="game-card__button">
+        <button
+          className="game-card__button"
+          onClick={() => onOpenDetails(game)}
+        >
           Szczegóły
           <svg
             className="button-icon"
@@ -38,7 +41,7 @@ function GameCard({ game }) {
             <path d="M5 12h14" />
             <path d="m12 5 7 7-7 7" />
           </svg>
-        </a>
+        </button>
       </div>
     </article>
   );
